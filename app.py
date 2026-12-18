@@ -68,6 +68,147 @@ div[data-testid="stRadio"] input { accent-color:#22D3C5; }
 [data-testid="stSidebar"] span,
 [data-testid="stSidebar"] label { color:#F1F5F9 !important; opacity:1 !important; }
 
+
+/* AI Analysis: readable model output and dark, consistent chat surfaces */
+div[data-testid="stChatMessage"] {
+  background: #102438 !important;
+  border: 1px solid #29465D !important;
+  border-radius: 14px !important;
+  padding: 1rem 1.05rem !important;
+  margin: .55rem 0 !important;
+  color: #EAF2F8 !important;
+}
+div[data-testid="stChatMessage"] *,
+div[data-testid="stChatMessage"] p,
+div[data-testid="stChatMessage"] li,
+div[data-testid="stChatMessage"] span,
+div[data-testid="stChatMessage"] strong,
+div[data-testid="stChatMessage"] em {
+  color: #EAF2F8 !important;
+  opacity: 1 !important;
+}
+div[data-testid="stChatMessage"] pre,
+div[data-testid="stChatMessage"] code {
+  background: #071522 !important;
+  color: #EAF2F8 !important;
+  border: 1px solid #29465D !important;
+  border-radius: 7px !important;
+}
+div[data-testid="stChatInput"] {
+  background: #0D2031 !important;
+  border: 1px solid #36536A !important;
+  border-radius: 13px !important;
+  padding: .35rem !important;
+}
+div[data-testid="stChatInput"] textarea,
+div[data-testid="stChatInput"] textarea:focus {
+  background: #102438 !important;
+  color: #F1F5F9 !important;
+  -webkit-text-fill-color: #F1F5F9 !important;
+  caret-color: #22D3C5 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+div[data-testid="stChatInput"] textarea::placeholder {
+  color: #AFC0CE !important;
+  -webkit-text-fill-color: #AFC0CE !important;
+  opacity: 1 !important;
+}
+div[data-testid="stChatInput"] button {
+  background: #0C9F98 !important;
+  color: #041923 !important;
+  border: 1px solid #22D3C5 !important;
+}
+.ai-response {
+  background: #102438;
+  color: #F1F5F9;
+  border: 1px solid #29465D;
+  border-radius: 13px;
+  padding: 1.1rem 1.25rem;
+  margin: .6rem 0 1rem;
+}
+.ai-response p, .ai-response li, .ai-response span,
+.ai-response strong, .ai-response em, .ai-response h1,
+.ai-response h2, .ai-response h3, .ai-response h4 {
+  color: #F1F5F9 !important;
+  opacity: 1 !important;
+}
+.ai-response a { color: #55DAD2 !important; }
+.ai-response blockquote {
+  border-left: 3px solid #22D3C5;
+  background: #0B1D2D;
+  padding: .55rem .85rem;
+  color: #DCE8F0 !important;
+}
+
+
+/* Streamlit chat dock: remove the white floating surface around chat_input */
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div,
+[data-testid="stChatInput"],
+[data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] form,
+.stChatFloatingInputContainer,
+.stChatFloatingInputContainer > div {
+  background: #071522 !important;
+  background-color: #071522 !important;
+  color: #EAF2F8 !important;
+  box-shadow: none !important;
+}
+[data-testid="stBottom"] {
+  border-top: 1px solid #29465D !important;
+}
+[data-testid="stChatInput"] textarea,
+[data-testid="stChatInput"] textarea:focus,
+[data-testid="stChatInput"] input {
+  background: #102438 !important;
+  color: #F1F5F9 !important;
+  -webkit-text-fill-color: #F1F5F9 !important;
+  caret-color: #22D3C5 !important;
+}
+[data-testid="stChatInput"] [data-baseweb="textarea"],
+[data-testid="stChatInput"] [data-baseweb="input"],
+[data-testid="stChatInput"] [data-baseweb="base-input"] {
+  background: #102438 !important;
+  border-color: #36536A !important;
+  box-shadow: none !important;
+}
+[data-testid="stChatInput"] button,
+[data-testid="stChatInput"] button svg {
+  color: #041923 !important;
+  fill: #041923 !important;
+}
+
+/* Expander header used by the Live activity feed */
+[data-testid="stExpander"] {
+  background: #0D2031 !important;
+  border: 1px solid #29465D !important;
+  border-radius: 13px !important;
+  overflow: hidden !important;
+}
+[data-testid="stExpander"] details,
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary:hover,
+[data-testid="stExpander"] [data-testid="stExpanderToggleIcon"] {
+  background: #102438 !important;
+  color: #EAF2F8 !important;
+}
+[data-testid="stExpander"] summary p,
+[data-testid="stExpander"] summary span,
+[data-testid="stExpander"] summary svg {
+  color: #EAF2F8 !important;
+  fill: #EAF2F8 !important;
+}
+[data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+  background: #0D2031 !important;
+  color: #EAF2F8 !important;
+}
+[data-testid="stExpander"] [data-testid="stMarkdownContainer"],
+[data-testid="stExpander"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stExpander"] [data-testid="stMarkdownContainer"] span {
+  color: #DCE8F0 !important;
+}
+
 /* Dashboard components */
 div[data-testid="stMetric"] { background:#102438; border:1px solid #25445C; border-radius:12px; padding:12px; }
 div[data-testid="stMetricLabel"] { color:#B8C7D5; }
@@ -395,7 +536,8 @@ elif selected=="AI Analysis":
     if analysis:
         st.markdown("### Evidence-grounded analysis")
         st.caption(f"Orchestrator: {analysis.get('orchestrator')} · Retrieved chunks: {analysis.get('evidence_chunks_retrieved')}")
-        st.markdown(analysis.get("reasoning",""))
+        with st.container(border=True):
+            st.markdown(analysis.get("reasoning",""))
         if analysis.get("citations"):
             st.markdown("**Source citations**")
             st.dataframe(pd.DataFrame(analysis["citations"]),use_container_width=True,hide_index=True)
