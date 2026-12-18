@@ -1,0 +1,147 @@
+{
+  "name": "Mariner - Document Upload and Evidence Ingestion (Compatible)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mariner-document-upload",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "4a6a8c1e-7f2d-4e9b-9b31-1f9c0a000001",
+      "name": "Receive Plant Document",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "mariner-document-upload"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\n\nreturn items.map((item, index) => {\n  const binary = item.binary || {};\n  const keys = Object.keys(binary);\n\n  if (keys.length === 0) {\n    throw new Error(\n      `No binary attachment received for item ${index}. ` +\n      `Expected multipart file field 'file'. JSON keys: ${Object.keys(item.json || {}).join(\", \")}`\n    );\n  }\n\n  // Normalize the uploaded binary property to 'file'.\n  // Webhook uploads may arrive as 'file', 'data', or another form-field name.\n  const sourceKey = binary.file\n    ? \"file\"\n    : binary.data\n      ? \"data\"\n      : keys[0];\n\n  return {\n    ...item,\n    binary: {\n      ...binary,\n      file: binary[sourceKey],\n    },\n  };\n});"
+      },
+      "id": "4a6a8c1e-7f2d-4e9b-9b31-1f9c0a000002",
+      "name": "Normalize Uploaded Binary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/documents/ingest",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "file"
+            },
+            {
+              "name": "plant_name",
+              "value": "={{ $json.body?.plant_name || $json.plant_name || '' }}"
+            },
+            {
+              "name": "plant_capacity",
+              "value": "={{ $json.body?.plant_capacity || $json.plant_capacity || '' }}"
+            },
+            {
+              "name": "plant_location",
+              "value": "={{ $json.body?.plant_location || $json.plant_location || '' }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 120000
+        }
+      },
+      "id": "4a6a8c1e-7f2d-4e9b-9b31-1f9c0a000003",
+      "name": "Send Document to Mariner API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        740,
+        300
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\n\nreturn items.map((item) => {\n  const result = item.json || {};\n\n  return {\n    json: {\n      status: result.error ? \"failed\" : \"received\",\n      message: result.error\n        ? \"Mariner evidence ingestion request returned an error\"\n        : \"Mariner evidence ingestion request completed\",\n      result,\n    },\n  };\n});"
+      },
+      "id": "4a6a8c1e-7f2d-4e9b-9b31-1f9c0a000004",
+      "name": "Return Ingestion Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Receive Plant Document": {
+      "main": [
+        [
+          {
+            "node": "Normalize Uploaded Binary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Uploaded Binary": {
+      "main": [
+        [
+          {
+            "node": "Send Document to Mariner API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Document to Mariner API": {
+      "main": [
+        [
+          {
+            "node": "Return Ingestion Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Ingestion Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4a6a8c1e-7f2d-4e9b-9b31-1f9c0a000099",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

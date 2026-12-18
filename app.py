@@ -16,43 +16,90 @@ for k,v in {"plant_name":data["insured"]["name"],"capacity":"250 MW","location":
 
 st.markdown("""
 <style>
-:root{color-scheme:dark}
-.stApp{background:#071522;color:#e8f1f7}
-.block-container{padding:4.25rem 1.35rem 2rem;max-width:1700px}
-[data-testid="stHeader"]{background:#071522; height:3.5rem; z-index:1000}
-[data-testid="stToolbar"]{right:1rem}
-[data-testid="stAppViewContainer"] > .main{padding-top:0}
-@media (max-width: 800px){
-  .block-container{padding:4.5rem .8rem 1.5rem;max-width:100%}
-  .topbrand{align-items:flex-start;gap:8px;flex-direction:column;padding:8px 0 14px}
-  .brand{font-size:1.15rem}
+:root { color-scheme: dark; }
+.stApp { background: #071522; color: #E8F1F7; }
+.block-container { padding: 2.0rem 1.35rem 2rem; max-width: 1700px; }
+
+/* Mariner brand/header */
+[data-testid="stHeader"] { background: #071522; height: 3.5rem; z-index: 1000; }
+[data-testid="stToolbar"] { right: 1rem; }
+[data-testid="stAppViewContainer"] > .main { padding-top: 0; }
+.topbrand { display:flex; align-items:center; justify-content:space-between; gap:16px;
+  border-bottom:1px solid #294257; padding:4px 0 13px; margin-bottom:16px; }
+.brand { font-size:1.35rem; font-weight:800; letter-spacing:.3px; color:#FFFFFF; }
+.brand span { color:#22D3C5; }
+.subtle { color:#B8C7D5; font-size:.86rem; }
+
+/* Main horizontal navigation: Workspace, Plants, Evidence, Connectors,
+   AI Analysis, Underwriting and Reports. This is st.radio, not the sidebar. */
+div[data-testid="stRadio"] { margin: 0 0 1.15rem 0; }
+div[data-testid="stRadio"] > div[role="radiogroup"] {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.55rem;
+  padding:.55rem; background:#0D2031; border:1px solid #29465D;
+  border-radius:14px; width:100%;
 }
-[data-testid="stSidebar"]{background:#0b1c2c}
-div[data-testid="stMetric"]{background:#102438;border:1px solid #25445c;border-radius:12px;padding:12px}
-div[data-testid="stMetricLabel"]{color:#a8bdcc}
-div[data-testid="stMetricValue"]{color:#f2f8fc}
-div.stButton>button{border-radius:9px;border:1px solid #167f83;background:#0c9f98;color:#031a24;font-weight:700}
-div.stButton>button:hover{background:#22d3c5;color:#031a24;border-color:#22d3c5}
-div[data-testid="stFileUploader"]{background:#0d2133;border:1px dashed #18b9b0;border-radius:13px;padding:12px}
-section[data-testid="stFileUploaderDropzone"]{background:#0d2133}
-div[data-testid="stDataFrame"]{border:1px solid #244158;border-radius:10px}
-hr{border-color:#244158}
-.topbrand{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1c3549;padding:4px 0 13px;margin-bottom:18px}
-.brand{font-size:1.35rem;font-weight:800;letter-spacing:.3px;color:#f2f8fc}.brand span{color:#22d3c5}
-.subtle{color:#9eb4c4;font-size:.86rem}
-.panel{background:linear-gradient(145deg,#10263a,#0b1d2d);border:1px solid #25445c;border-radius:13px;padding:15px 17px;margin-bottom:12px}
-.panel-title{font-size:1.04rem;font-weight:750;color:#e9f4fa;margin-bottom:8px}
-.statusok{color:#31d6a2;font-weight:700}.statusbad{color:#ff737e;font-weight:700}.statuswait{color:#f3c35f;font-weight:700}
-.step{background:#102438;border:1px solid #28465c;border-radius:12px;padding:12px;text-align:center;min-height:83px}
-.stepactive{border:1px solid #16c8bc;box-shadow:0 0 12px #12b8ae33}
-.stepdone{border:1px solid #159b72}
-.riskbox{background:#102438;border:1px solid #25445c;border-radius:13px;padding:18px}
-.small{font-size:.78rem;color:#9eb4c4}
+div[data-testid="stRadio"] [role="radiogroup"] label {
+  display:flex; align-items:center; gap:.45rem; margin:0;
+  padding:.58rem .95rem; border:1px solid #36536A; border-radius:9px;
+  background:#142B40; color:#E8F1F7 !important; cursor:pointer;
+  transition:background .15s ease, border-color .15s ease;
+}
+div[data-testid="stRadio"] [role="radiogroup"] label p,
+div[data-testid="stRadio"] [role="radiogroup"] label span,
+div[data-testid="stRadio"] [role="radiogroup"] label div[data-testid="stMarkdownContainer"] {
+  color:#E8F1F7 !important; opacity:1 !important;
+}
+div[data-testid="stRadio"] [role="radiogroup"] label:hover {
+  background:#243D55 !important; border-color:#22B8B0 !important;
+}
+div[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {
+  background:#087F8C !important; border-color:#31D6D0 !important;
+  box-shadow:0 0 0 1px #31D6D033, 0 4px 14px #00000030;
+}
+div[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) p,
+div[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) span {
+  color:#FFFFFF !important; font-weight:700 !important;
+}
+div[data-testid="stRadio"] input { accent-color:#22D3C5; }
+
+/* Sidebar fallback if it is opened in Streamlit */
+[data-testid="stSidebar"] { background:#101B2D !important; }
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label { color:#F1F5F9 !important; opacity:1 !important; }
+
+/* Dashboard components */
+div[data-testid="stMetric"] { background:#102438; border:1px solid #25445C; border-radius:12px; padding:12px; }
+div[data-testid="stMetricLabel"] { color:#B8C7D5; }
+div[data-testid="stMetricValue"] { color:#F2F8FC; }
+div.stButton > button { border-radius:9px; border:1px solid #167F83; background:#0C9F98; color:#031A24; font-weight:700; }
+div.stButton > button:hover { background:#22D3C5; color:#031A24; border-color:#22D3C5; }
+div[data-testid="stFileUploader"] { background:#0D2133; border:1px dashed #18B9B0; border-radius:13px; padding:12px; }
+section[data-testid="stFileUploaderDropzone"] { background:#0D2133; }
+div[data-testid="stDataFrame"] { border:1px solid #244158; border-radius:10px; }
+hr { border-color:#244158; }
+.panel { background:linear-gradient(145deg,#10263A,#0B1D2D); border:1px solid #25445C; border-radius:13px; padding:15px 17px; margin-bottom:12px; }
+.panel-title { font-size:1.04rem; font-weight:750; color:#F1F5F9; margin-bottom:8px; }
+.statusok { color:#31D6A2; font-weight:700; }
+.statusbad { color:#FF737E; font-weight:700; }
+.statuswait { color:#F3C35F; font-weight:700; }
+.step { background:#102438; border:1px solid #28465C; border-radius:12px; padding:12px; text-align:center; min-height:83px; }
+.stepactive { border:1px solid #16C8BC; box-shadow:0 0 12px #12B8AE33; }
+.stepdone { border:1px solid #159B72; }
+.riskbox { background:#102438; border:1px solid #25445C; border-radius:13px; padding:18px; }
+.small { font-size:.78rem; color:#B8C7D5; }
+@media (max-width:800px) {
+  .block-container { padding:1.2rem .8rem 1.5rem; max-width:100%; }
+  .topbrand { align-items:flex-start; flex-direction:column; gap:8px; padding:8px 0 14px; }
+  .brand { font-size:1.15rem; }
+  div[data-testid="stRadio"] [role="radiogroup"] label { padding:.5rem .7rem; }
+}
 </style>
 """,unsafe_allow_html=True)
 
 # top navigation as requested
-st.markdown('<div class="topbrand"><div><div class="brand">〰 MARINER <span>│</span> Cyber Insurance Intelligence</div><div class="subtle">Power-sector cyber risk underwriting workbench</div></div><div class="subtle">LOCAL DEMO ENVIRONMENT　•　UNDERWRITER</div></div>',unsafe_allow_html=True)
+st.markdown(
+    '<div class="topbrand"><div><div class="brand">〰 MARINER <span>│</span> Cyber Insurance Intelligence</div><div class="subtle">Power-sector cyber risk underwriting workbench</div></div><div class="subtle">LOCAL DEMO ENVIRONMENT　•　UNDERWRITER</div></div>',unsafe_allow_html=True)
 pages=["Workspace","Plants","Evidence","Connectors","AI Analysis","Underwriting","Reports"]
 if "page" not in st.session_state: st.session_state.page="Workspace"
 selected=st.radio("Main navigation",pages,index=pages.index(st.session_state.page),horizontal=True,label_visibility="collapsed")
