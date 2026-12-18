@@ -1,0 +1,22 @@
+{
+  "insured": {"id":"INS-0001","name":"SunPeak Renewables Pvt. Ltd.","sector":"Solar power generation","country":"India","capacity_mw":250,"sites":3,"assessment_period":"2026-Q4","description":"Fictional solar generation operator created solely for the Mariner POC."},
+  "assets": [
+    {"asset_id":"AST-001","name":"Solar-Gateway-01","type":"Industrial gateway","vendor":"ExampleGrid","version":"4.2.1","site":"Site Alpha","criticality":"High","environment":"IT/OT boundary","source":"Synthetic asset register"},
+    {"asset_id":"AST-002","name":"Ops-Portal-01","type":"Web application","vendor":"ExampleSoft","version":"2.8","site":"Corporate","criticality":"Medium","environment":"IT","source":"Synthetic asset register"},
+    {"asset_id":"AST-003","name":"Backup-Node-01","type":"Backup server","vendor":"ExampleCompute","version":"1.4","site":"Site Beta","criticality":"High","environment":"IT","source":"Synthetic asset register"}
+  ],
+  "documents": [
+    {"document_id":"DOC-001","name":"Cyber Security Questionnaire.pdf","issuer":"SunPeak Renewables (fictional)","document_type":"Questionnaire","status":"Needs review","claim":"MFA enabled for all remote access","date":"2026-09-12"},
+    {"document_id":"DOC-002","name":"Asset Inventory.xlsx","issuer":"SunPeak Renewables (fictional)","document_type":"Asset register","status":"Integrity checked","claim":"3 critical assets disclosed","date":"2026-10-02"},
+    {"document_id":"DOC-003","name":"Incident Response Plan.pdf","issuer":"SunPeak Renewables (fictional)","document_type":"Response plan","status":"Expired evidence","claim":"Annual incident response exercise completed","date":"2025-04-10"}
+  ],
+  "findings": [
+    {"finding_id":"F-001","asset_id":"AST-001","title":"Example gateway version requires vendor applicability review","severity":"High","source":"Demo scanner fixture","cve":"CVE-2025-0001","status":"Unverified applicability","evidence":"Synthetic finding; not a real vulnerability assertion."},
+    {"finding_id":"F-002","asset_id":"AST-002","title":"HTTP security header configuration gap","severity":"Medium","source":"Demo ZAP fixture","cve":null,"status":"Observed in demo fixture","evidence":"Synthetic finding for UI demonstration."},
+    {"finding_id":"F-003","asset_id":"AST-003","title":"Backup restoration test evidence not supplied","severity":"High","source":"Evidence review","cve":null,"status":"Evidence gap","evidence":"No current restoration test report in the synthetic submission."}
+  ],
+  "threat_events": [
+    {"event_id":"TI-001","title":"Public advisory: actively exploited edge-device vulnerability class","source":"Synthetic advisory fixture","event_type":"Vulnerability advisory","date":"2026-10-08","sector":"Energy / critical infrastructure","relevance":"Potentially relevant only if product and version applicability are confirmed.","confidence":"Medium","url":"https://www.cisa.gov/known-exploited-vulnerabilities-catalog"},
+    {"event_id":"TI-002","title":"Public law-enforcement announcement: malicious infrastructure disruption","source":"Synthetic takedown fixture","event_type":"Takedown","date":"2026-09-18","sector":"Cross-sector","relevance":"Contextual threat landscape information; no evidence links this event to the fictional insured.","confidence":"Low","url":"https://www.europol.europa.eu/media-press/newsroom"}
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "name": "Mariner - Document Upload and Evidence Inspection",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mariner-document-upload",
+        "responseMode": "lastNode",
+        "options": {
+          "binaryPropertyName": "file"
+        }
+      },
+      "id": "b1111111-1111-4111-8111-111111111111",
+      "name": "Receive Plant Document",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "mariner-document-upload"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/documents/ingest",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "n8nBinaryFile",
+              "name": "file",
+              "inputDataFieldName": "file"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "b2222222-2222-4222-8222-222222222222",
+      "name": "Ingest, Extract & Index Document",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        300
+      ],
+      "notes": "Persists the uploaded file, extracts text, chunks it and indexes it in local SQLite FTS5 for retrieval. OCR for image-only scans requires Tesseract."
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json; const incoming = $('Receive Plant Document').first(); return [{json:{workflow:'Mariner Document Intake',status:r.status || 'ingested',documentId:r.document_id,filename:r.filename || incoming.binary?.file?.fileName || 'uploaded-document',pages:r.page_count,chunks:r.chunk_count,sha256:r.sha256,processedAt:new Date().toISOString(),nextStep:'Run AI Analysis in Mariner to retrieve relevant evidence chunks and generate cited reasoning.'}}];"
+      },
+      "id": "b3333333-3333-4333-8333-333333333333",
+      "name": "Return Document Processing Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Receive Plant Document": {
+      "main": [
+        [
+          {
+            "node": "Ingest, Extract & Index Document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ingest, Extract & Index Document": {
+      "main": [
+        [
+          {
+            "node": "Return Document Processing Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b4444444-4444-4444-8444-444444444444",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

@@ -1,0 +1,28 @@
+{
+  "onboarding_id": "ONB-MARINER-DEMO-001",
+  "dataset": "SunPeak Renewables synthetic test pack",
+  "sha256": "1c328f0c4164bbca707e0265c4cc45ecb5fcb56bc4f06f60e71e6662d1fe4e26",
+  "loaded_at": "2026-12-17T20:37:55.161491+00:00",
+  "mode": "synthetic_demo",
+  "checks": {
+    "insured_present": true,
+    "assets_present": true,
+    "documents_present": true,
+    "findings_present": true,
+    "threat_events_present": true,
+    "all_assets_have_ids": true
+  },
+  "status": "completed",
+  "counts": {
+    "assets": 3,
+    "documents": 3,
+    "findings": 3,
+    "threat_events": 2
+  },
+  "reset_requested": false,
+  "limitations": [
+    "Synthetic records only",
+    "No production customer data loaded",
+    "No live scan performed"
+  ]
+}

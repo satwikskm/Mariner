@@ -1,0 +1,9 @@
+{
+  "dependencies": [
+    "."
+  ],
+  "graphs": {
+    "mariner_assessment": "./mariner/graph.py:graph"
+  },
+  "env": "./.env"
+}

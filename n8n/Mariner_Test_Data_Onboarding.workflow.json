@@ -1,0 +1,78 @@
+{
+  "name": "Mariner - Synthetic Test Data Onboarding",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/onboarding/demo",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "onboard-api",
+      "name": "Onboard Mariner Demo Dataset",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json; return [{json:{workflow:'Mariner Test Data Onboarding',status:r.status,onboarding_id:r.onboarding_id,counts:r.counts,checks:r.checks,sha256:r.sha256}}];"
+      },
+      "id": "summary",
+      "name": "Onboarding Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        740,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Onboard Mariner Demo Dataset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Onboard Mariner Demo Dataset": {
+      "main": [
+        [
+          {
+            "node": "Onboarding Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "mariner-poc-v02",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
